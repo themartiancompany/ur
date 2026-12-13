@@ -185,7 +185,7 @@ is not made available.
 ur-purchase \
   -P \                                        # the price
     0 \                                       # 0 dollars
-  super-mario-bros \                          # the pkgbase 
+  dogeos \                                    # the pkgbase 
   0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b  # the publisher (me)
   0                                           # the package revision
 ```
