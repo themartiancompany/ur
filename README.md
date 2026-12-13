@@ -213,6 +213,19 @@ uncensorable build recipes are available on
 
 ### Documentation
 
+Ur application store documentation source code is in the
+[`docs`](
+  https://github.com/themartiancompany/ur-docs)
+submodule repository and it's built and
+installed together with the program.
+
+Ur application store documentation is available
+in HTML format on the submodule's
+[Github Pages](
+  https://themartiancompany.github.io/ur-docs).
+
+#### Manuals
+
 Manual entries for the programs making up the Ur
 can be consulted using the `man` utility and are
 automatically installed with the program.
@@ -222,11 +235,12 @@ man \
   ur
 ```
 
-Documentation is available in the
-`docs` directory, submodule for the
-[`ur-docs`](
-  https://github.com/themartiancompany/ur-docs)
-repository, and it's installed together with the program.
+The program manuals can be browsed in HTML format on the
+[`man`](
+  https://github.com/themartiancompany/ur-man)
+submodule repository
+[Github Pages](
+  https://themartiancompany.github.io/ur-man). 
 
 ### License
 
