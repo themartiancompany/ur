@@ -172,7 +172,7 @@ common operations.
 
 ```bash
 ur \
-  super-mario-bros
+  dogeos
 ```
 
 #### Updating the list of the available packages
