@@ -71,8 +71,8 @@ _MAKE_LINK=\
 _INSTALL_CONTRACTS_DEPLOYMENT_FUN:=\
   install-contracts-deployments-$(SOLIDITY_COMPILER_BACKEND)
 _BUILD_TARGETS:=\
-  npm
-  contracts
+  npm \
+  contracts \
   html
 _BUILD_TARGETS_ALL:=\
   all \
@@ -105,9 +105,13 @@ _INSTALL_TARGETS:=\
   install-data
 _PREPARE_TARGETS:=\
   prepare
+_PREPARE_TARGETS_ALL:=\
+  $(_PREPARE_TARGETS)
 _PUBLISH_TARGETS:=\
-  publish
   publish-gh-pages
+_INSTALL_TARGETS_ALL:=\
+  publish \
+  $(_PUBLISH_TARGETS)
 _UNINSTALL_TARGETS:=\
   uninstall-man
 _INSTALL_TARGETS_ALL:=\
@@ -117,13 +121,15 @@ _INSTALL_TARGETS_ALL:=\
   install-scripts \
   install-data
 _UNINSTALL_TARGET_ALL:=\
-  $(_UNINSTALL_TARGETS)
+  $(_UNINSTALL_TARGETS) \
   uninstall
 _PHONY_TARGETS:=\
   $(_BUILD_TARGETS_ALL) \
   $(_CHECK_TARGETS_ALL) \
   $(_CLEAN_TARGETS_ALL) \
   $(_INSTALL_TARGETS_ALL) \
+  $(_PREPARE_TARGET_ALL) \
+  $(_PUBLISH_TARGET_ALL) \
   $(_UNINSTALL_TARGETS_ALL)
 
 all: $(_BUILD_TARGETS)
