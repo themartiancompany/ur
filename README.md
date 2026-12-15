@@ -239,7 +239,7 @@ uncensorable build recipes are available on
 
 Ur application store documentation in HTML format
 can be consulted in HTTP on
-[ur.docs.humaninstrumentalityproject.org](
+[`ur.docs.humaninstrumentalityproject.org`](
   https://ur.docs.humaninstrumentalityproject.org).
 
 A mirror of the documentation is published on
@@ -270,7 +270,7 @@ man \
 ```
 
 The program manuals can be browsed in HTML format on
-[ur.man.humaninstrumentalityproject.org](
+[`ur.man.humaninstrumentalityproject.org`](
   https://ur.man.humaninstrumentalityproject.org).
 
 A mirror is available on the
