@@ -103,13 +103,6 @@ _INSTALL_TARGETS:=\
   install-npm \
   install-scripts \
   install-data
-_PREPARE_TARGETS:=\
-  prepare
-_PREPARE_TARGETS_ALL:=\
-  $(_PREPARE_TARGETS)
-_PUBLISH_TARGETS:=\
-  gh-pages \
-  publish-gh-pages
 _INSTALL_TARGETS_ALL:=\
   publish \
   $(_PUBLISH_TARGETS)
@@ -121,6 +114,13 @@ _INSTALL_TARGETS_ALL:=\
   $(_INSTALL_CONTRACTS_TARGETS_ALL) \
   install-scripts \
   install-data
+_PREPARE_TARGETS:=\
+  prepare
+_PREPARE_TARGETS_ALL:=\
+  $(_PREPARE_TARGETS)
+_PUBLISH_TARGETS:=\
+  gh-pages \
+  publish-gh-pages
 _UNINSTALL_TARGET_ALL:=\
   $(_UNINSTALL_TARGETS) \
   uninstall
@@ -504,9 +504,11 @@ publish-gh-pages:
 
 uninstall-man:
 
-	cd \
-	  man; \
 	make \
-	  uninstalll
+	  prepare
+	cd \
+	  "man"; \
+	make \
+	  uninstall
 
 .PHONY: $(_PHONY_TARGETS)
