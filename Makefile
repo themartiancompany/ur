@@ -108,6 +108,7 @@ _PREPARE_TARGETS:=\
 _PREPARE_TARGETS_ALL:=\
   $(_PREPARE_TARGETS)
 _PUBLISH_TARGETS:=\
+  gh-pages \
   publish-gh-pages
 _INSTALL_TARGETS_ALL:=\
   publish \
@@ -279,6 +280,50 @@ contracts:
 	make \
 	  contracts
 
+gh-pages:
+
+	make \
+	  html
+	git \
+	  init \
+	    "build" \
+	    --initial-branch \
+	      "gh-pages" || \
+	git \
+	  clone \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)" \
+	    --branch \
+	      "gh-pages" \
+	    "build" || \
+	true; \
+	git \
+	  -C \
+	    "build" \
+	  remote \
+	    add \
+	      "origin" \
+	      "github:$(_GITHUB_NS)/$(_PROJECT)" || \
+	true; \
+	git \
+	  -C \
+	    "build" \
+	  pull \
+	    "origin" \
+	      "gh-pages" || \
+	true; \
+	cd \
+	  build; \
+	git \
+	  add \
+	    "COPYING" \
+	    *".html"; \
+	git \
+ 	  commit \
+	    -a \
+	    -S \
+	    -m \
+	    "Build HTML pages."
+
 npm:
 
 	git \
@@ -448,7 +493,7 @@ publish: publish-gh-pages
 publish-gh-pages:
 
 	make \
-	  "build-gh-pages"; \
+	  "gh-pages"; \
 	cd \
 	  "build"; \
 	git \
