@@ -126,7 +126,7 @@ _PREPARE_TARGETS:=\
   prepare-man \
   prepare-scripts
 _PREPARE_TARGETS_ALL:=\
-  prepare
+  prepare \
   $(_PREPARE_TARGETS)
 _PUBLISH_TARGETS:=\
   gh-pages \
