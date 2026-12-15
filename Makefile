@@ -254,6 +254,7 @@ html:
 	  "build/index.html"; \
 	rm \
 	  -vf \
+	  "$${PWD}/build/"*".tags.html" \
 	  "$${PWD}/build/dark-mode.html" \
 	  "$${PWD}/build/"*.md \
 	  "$${PWD}/build/"*.rst;
