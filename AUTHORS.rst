@@ -27,18 +27,21 @@
    If not, see <https://www.gnu.org/licenses/>.
 
 
-=====================================
-Ur Authors
-=====================================
-
+====================================================================================================================================
+Ur authors
+====================================================================================================================================
 
 * Pellegrino Prevete
-  * eth-mail
-      <dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf>
-  * e-mail
-      <pellegrinoprevete@gmail.com>
+
+  * eth-mail: `dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf <ethmailto:dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf>`_
+
+  * e-mail: `pellegrinoprevete@gmail.com <mailto:pellegrinoprevete@gmail.com>`_
+
 * Truocolo
-  * eth-mail
-      <truocolo@0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b>
-  * e-mail
-      <truocolo@aol.com>
+
+  * eth-mail: `truocolo@0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b <ethmailto:truocolo@0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b>`_
+  * e-mail: `truocolo@aol.com <mailto:truocolo@aol.com>`_
+
+
+Ur is released under the terms of the
+GNU Affero General Public License version 3.
