@@ -46,7 +46,7 @@ as
   https://github.com/themartiancompany/life-ur),
 and its main extension,
 [DogeOS](
-  https://github.com/themartiancompany/dogeos),
+  https://dogeos.humaninstrumentalityproject.org),
 and part of the Human
 Instrumentality Project (HIP).
 
@@ -60,7 +60,7 @@ of operating system platforms.
 Many of the Ur desirable properties derive from it being a program
 on permissionless cryptocurrency
 [EVM-compatible](
-  https://ethereum.org/en/developers/docs/evm/)
+  https://ethereum.org/en/developers/docs/evm)
 blockchain networks and hosting its software build recipes on the
 uncensorable, undeletable,
 [Ethereum Virtual Machine File System](
@@ -103,7 +103,7 @@ write it.
 
 The Ur can be installed in a plethora of ways.
 Most of them use the Makefile provided in
-this repository, so more or less you just have
+the source code repository, so more or less you just have
 to type:
 
 ```bash
@@ -127,11 +127,19 @@ from the
 [Ethereum Virtual Machine File System](
   https://github.com/themartiancompany/evmfs)
 at any time).
-HTTP mirrors are made available on
+HTTP mirrors for the reference clients source and
+universal recipes are respectively made available on
 [The Martian Company's Github](
-  https://github.com/themartiancompany/ur-ur).
+  https://github.com/themartiancompany)
+on
+[`ur`](
+  https://github.com/themartiancompany/ur)
+and
+[`ur-ur`](
+  https://github.com/themartiancompany/ur).
 
-That can be built using
+The universal recipe (a cross-platform `PKGBUILD`)
+can be built using
 [reallymakepkg](
   https://github.com/themartiancompany/reallymakepkg)
 and depending on the OS platform even using the standard
@@ -142,9 +150,18 @@ Missing dependencies will be reported to user at runtime
 so if you're looking for a complete list we strongly
 suggest consulting the universal build recipe.
 
-Javascript port initial builds are available on the
-[NPM](
+Initial builds of the Javascript reference client
+are published on the
+[NPM Registry](
+  https://npmjs.com)
+on
+[`user-repository`](
   https://npmjs.com/package/user-repository).
+
+The Martian Company's Github source code mirror
+of the Javascript reference client is on
+[`ur.js`](
+  https://github.com/themartiancompany/ur.js).
 
 ### Usage
 
@@ -184,9 +201,9 @@ is not made available.
 ```bash
 ur-purchase \
   -P \                                        # the price
-    0 \                                       # 0 dollars
+    0 \                                       # 0 dollars (aaahahah)
   dogeos \                                    # the pkgbase 
-  0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b  # the publisher (me)
+  0x6E5163fC4BFc1511Dbe06bB605cc14a3e462332b  # the publisher
   0                                           # the package revision
 ```
 
@@ -198,7 +215,13 @@ ur-purchase \
     <your-ethereum-address>
 ```
 
+
 #### Publishing an application
+
+Content is published using the
+[`pub`](
+  https://github.com/themartiancompany/pub)
+reference publishing program.
 
 ```bash
 pub \
@@ -211,18 +234,29 @@ uncensorable build recipes are available on
 [The Martian Company HTTP Github Ur mirror](
   https://github.com/orgs/themartiancompany/repositories?q=-ur)
 
+
 ### Documentation
 
-Ur application store documentation source code is in the
-[`docs`](
-  https://github.com/themartiancompany/ur-docs)
-submodule repository and it's built and
-installed together with the program.
+Ur application store documentation in HTML format
+can be consulted in HTTP on
+[ur.docs.humaninstrumentalityproject.org](
+  https://ur.docs.humaninstrumentalityproject.org).
 
-Ur application store documentation is available
-in HTML format on the submodule's
-[Github Pages](
-  https://themartiancompany.github.io/ur-docs).
+A mirror of the documentation is published on
+the
+[Github pages](
+  https://themartiancompany.github.io/ur-docs)
+of the `docs` documentation source code
+submodule Github mirror from The Martian Company at
+[`ur-docs`](
+  https://github.com/themartiancompany/ur-docs).
+
+The static binary repository, containing logo,
+screenshot and artworks is available for browsing in the
+[`data`](
+  https://github.com/themartiancompany/dogeos-data)
+submodule.
+
 
 #### Manuals
 
@@ -235,12 +269,18 @@ man \
   ur
 ```
 
-The program manuals can be browsed in HTML format on the
-[`man`](
-  https://github.com/themartiancompany/ur-man)
-submodule repository
+The program manuals can be browsed in HTML format on
+[ur.man.humaninstrumentalityproject.org](
+  https://ur.man.humaninstrumentalityproject.org).
+
+A mirror is available on the
 [Github Pages](
   https://themartiancompany.github.io/ur-man). 
+of the `man` documentation source code
+submodule Github mirror from The Martian Company at
+[`ur-man`](
+  https://github.com/themartiancompany/ur-man).
+
 
 ### License
 
