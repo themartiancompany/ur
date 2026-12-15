@@ -240,6 +240,10 @@ html:
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
 	    "build/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
 	done; \
 	make \
 	  build-html-md-$(HTML_GENERATOR); \
