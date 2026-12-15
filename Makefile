@@ -30,9 +30,12 @@ _PROJECT=dogeos
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
 _DOMAIN ?= $(_PROJECT).$(_DOMAIN_ROOT)
+_DATA_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
 _GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)
+_GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
 _HTTP_URL ?= https://$(_DOMAIN)
+_DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
 HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
 _PROJECT=ur
@@ -172,11 +175,17 @@ html:
 	  "variables.rst" > \
 	  "build/variables.rst"; \
 	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
-	  _MAN_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
 	sed \
 	  "s|insert.domain.here|$${_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
+	sed \
+	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	  -i \
 	  "build/variables.rst"; \
 	cp \
