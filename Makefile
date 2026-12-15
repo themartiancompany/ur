@@ -61,12 +61,15 @@ SCRIPT_FILES=\
 _INSTALL_FILE=\
   install \
     -vDm644
-_INSTALL_EXE=\
-  install \
-    -vDm755
 _INSTALL_DIR=\
   install \
     -vdm755
+_INSTALL_EXE=\
+  install \
+    -vDm755
+_MAKE_EXE=\
+  chmod \
+    755
 _MAKE_LINK=\
   ln \
     -sv
@@ -118,12 +121,18 @@ _INSTALL_TARGETS_ALL:=\
   install-scripts \
   install-data
 _PREPARE_TARGETS:=\
-  prepare
+  prepare-all \
+  prepare-data \
+  prepare-man \
+  prepare-scripts
 _PREPARE_TARGETS_ALL:=\
+  prepare
   $(_PREPARE_TARGETS)
 _PUBLISH_TARGETS:=\
   gh-pages \
   publish-gh-pages
+_UNINSTALL_TARGETS:=\
+  uninstall-man
 _UNINSTALL_TARGET_ALL:=\
   $(_UNINSTALL_TARGETS) \
   uninstall
@@ -157,12 +166,41 @@ shellcheck:
 	    bash \
 	  $(SCRIPT_FILES)
 
-prepare:
+prepare: prepare-man prepare-scripts
+
+prepare-all:
 
 	git \
 	  submodule \
 	  --init \
 	  --recursive || \
+	true
+
+prepare-data:
+
+	git \
+	  submodule \
+	    update \
+	    --init \
+	      "data" || \
+	true
+
+prepare-man:
+
+	git \
+	  submodule \
+	    update \
+	    --init \
+	      "man" || \
+	true
+
+prepare-scripts:
+
+	git \
+	  submodule \
+	    update \
+	    --init \
+	      "$(_PROJECT)/nodejs" || \
 	true
 
 html:
@@ -294,11 +332,6 @@ gh-pages:
 	make \
 	  html
 	git \
-	  init \
-	    "build" \
-	    --initial-branch \
-	      "gh-pages" || \
-	git \
 	  clone \
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)" \
 	    --branch \
@@ -306,18 +339,24 @@ gh-pages:
 	    "build" || \
 	true; \
 	git \
+	  init \
+	    "build" \
+	    --initial-branch \
+	      "gh-pages" || \
+	true; \
+	git \
 	  -C \
 	    "build" \
 	  remote \
 	    add \
-	      "origin" \
+	      "origin-$(_GITHUB_NS)" \
 	      "github:$(_GITHUB_NS)/$(_PROJECT)" || \
 	true; \
 	git \
 	  -C \
 	    "build" \
 	  pull \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	      "gh-pages" || \
 	true; \
 	cd \
@@ -507,7 +546,7 @@ publish-gh-pages:
 	  "build"; \
 	git \
 	  push \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	    "gh-pages" \
 	    --force
 
