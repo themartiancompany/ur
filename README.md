@@ -252,7 +252,9 @@ submodule Github mirror from The Martian Company at
   https://github.com/themartiancompany/ur-docs).
 
 The static binary repository, containing logo,
-screenshot and artworks is available for browsing in the
+screenshot and artworks is available for browsing on
+[`ur.data.humaninstrumentalityproject.org`](
+  https://ur.data.humaninstrumentalityproject.org)
 [`data`](
   https://github.com/themartiancompany/dogeos-data)
 submodule.
