@@ -121,12 +121,12 @@ Ur's universal build recipe, seamlessly compatible with all
 [pacman](
   https://man.archlinux.org/man/pacman.8.en)
 environments on virtually all operating systems,
-is available on the Ur itself (so if you got this
-repository intact you should be able to recover it
-from the
+is available on the Ur itself; as a consequence,
+the Ur is undeletable because it's entirely
+stored on the
 [Ethereum Virtual Machine File System](
-  https://github.com/themartiancompany/evmfs)
-at any time).
+  https://github.com/themartiancompany/evmfs).
+
 HTTP mirrors for the reference clients source and
 universal recipes are respectively made available on
 [The Martian Company's Github](
