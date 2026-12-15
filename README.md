@@ -255,9 +255,10 @@ The static binary repository, containing logo,
 screenshot and artworks is available for browsing on
 [`ur.data.humaninstrumentalityproject.org`](
   https://ur.data.humaninstrumentalityproject.org)
+and it's correspondent to the
 [`data`](
   https://github.com/themartiancompany/dogeos-data)
-submodule.
+submodule in the source code repository.
 
 
 #### Manuals
