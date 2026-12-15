@@ -235,7 +235,7 @@ html:
 	  *".tags" \
 	  "data/dark-mode.html" \
 	  "build"; \
-	for _file in *"tags.html"; do \
+	for _file in *"tags.html" *.rst *.md; do \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
@@ -254,6 +254,7 @@ html:
 	  "build/index.html"; \
 	rm \
 	  -vf \
+	  "$${PWD}/build/dark-mode.html" \
 	  "$${PWD}/build/"*.md \
 	  "$${PWD}/build/"*.rst;
 
