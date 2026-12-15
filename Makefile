@@ -179,6 +179,7 @@ html:
 	  $(RST_FILES) \
 	  *".html" \
 	  *".tags" \
+	  "data/dark-mode.html" \
 	  "build"; \
 	for _file in *"tags.html"; do \
 	  sed \
