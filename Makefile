@@ -233,6 +233,7 @@ html:
 	  $(RST_FILES) \
 	  *".html" \
 	  *".tags" \
+	  "data/favicon.ico" \
 	  "data/dark-mode.html" \
 	  "build"; \
 	for _file in *"tags.html" *.rst *.md; do \
@@ -370,6 +371,7 @@ gh-pages:
 	git \
 	  add \
 	    "COPYING" \
+            "favicon.ico" \
 	    *".html"; \
 	git \
  	  commit \
