@@ -336,8 +336,6 @@ contracts:
 
 gh-pages:
 
-	make \
-	  html
 	git \
 	  clone \
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)" \
@@ -366,6 +364,8 @@ gh-pages:
 	    "origin-$(_GITHUB_NS)" \
 	      "gh-pages" || \
 	true; \
+	make \
+	  html; \
 	cd \
 	  build; \
 	git \
