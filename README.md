@@ -289,3 +289,6 @@ submodule Github mirror from The Martian Company at
 
 The Ur is developed by Pellegrino Prevete and released under the
 terms of the GNU Affero General Public License version 3.
+
+- [Ur Authors](
+    AUTHORS.rst)

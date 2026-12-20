@@ -26,7 +26,7 @@
 
 SHELL ?= bash
 _VERSION ?= 0.0.0
-_PROJECT=dogeos
+_PROJECT=ur
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
 _DOMAIN ?= $(_PROJECT).$(_DOMAIN_ROOT)
@@ -38,7 +38,6 @@ _HTTP_URL ?= https://$(_DOMAIN)
 _DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
 HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
-_PROJECT=ur
 SOLIDITY_COMPILER_BACKEND ?= solc
 DATA_DIR=$(DESTDIR)$(PREFIX)/share
 ICONS_DIR=$(DATA_DIR)/icons
@@ -112,8 +111,6 @@ _INSTALL_TARGETS:=\
 _INSTALL_TARGETS_ALL:=\
   publish \
   $(_PUBLISH_TARGETS)
-_UNINSTALL_TARGETS:=\
-  uninstall-man
 _INSTALL_TARGETS_ALL:=\
   install \
   $(_INSTALL_DOC_TARGETS) \
@@ -163,7 +160,7 @@ shellcheck:
 
 	shellcheck \
 	  -s \
-	    bash \
+	    "bash" \
 	  $(SCRIPT_FILES)
 
 prepare: prepare-man prepare-scripts
@@ -183,6 +180,15 @@ prepare-data:
 	    update \
 	    --init \
 	      "data" || \
+	true
+
+prepare-doc:
+
+	git \
+	  submodule \
+	    update \
+	    --init \
+	      "docs" || \
 	true
 
 prepare-man:
@@ -448,31 +454,28 @@ install-contracts-deployments-hardhat:
 	make \
 	  install-contracts-deployments-hardhat
 
-install-doc:
+install-data:
 
 	$(_INSTALL_FILE) \
-	  $(DOC_FILES) \
-	  -t $(DOC_DIR)
+	  "data/$(_PROJECT).png" \
+	  "$(ICONS_DIR)/$(_PROJECT).png"
+	$(_INSTALL_FILE) \
+	  "data/$(_PROJECT)-logo.png" \
+	  "$(ICONS_DIR)/$(_PROJECT)-logo.png"
+
+install-doc:
+
+	cd \
+	  "docs"; \
+	make \
+	  install-doc
 
 install-man:
 
-	$(_INSTALL_DIR) \
-	  "$(MAN_DIR)/man1"
-	rst2man \
-	  "man/$(_PROJECT).1.rst" \
-	  "$(MAN_DIR)/man1/$(_PROJECT).1"
-	rst2man \
-	  "man/$(_PROJECT)-package-info.1.rst" \
-	  "$(MAN_DIR)/man1/$(_PROJECT)-package-info.1"
-	rst2man \
-	  "man/$(_PROJECT)-packages.1.rst" \
-	  "$(MAN_DIR)/man1/$(_PROJECT)-packages.1"
-	rst2man \
-	  "man/$(_PROJECT)-publishers.1.rst" \
-	  "$(MAN_DIR)/man1/$(_PROJECT)-publishers.1"
-	rst2man \
-	  "man/$(_PROJECT)-purchase.1.rst" \
-	  "$(MAN_DIR)/man1/$(_PROJECT)-purchase.1"
+	cd \
+	  "man"; \
+	make \
+	  install
 
 install-npm:
 
@@ -489,7 +492,6 @@ install-npm:
 	mv \
 	  "build" \
 	  "../.."
-
 
 install-scripts:
 
@@ -534,16 +536,6 @@ install-scripts:
 	  "gen_pacman_conf.sh" \
 	  "$(LIB_DIR)/gen_pacman_conf"
 
-install-data:
-
-	$(_INSTALL_FILE) \
-	  "data/$(_PROJECT).png" \
-	  "$(ICONS_DIR)/$(_PROJECT).png"
-	$(_INSTALL_FILE) \
-	  "data/$(_PROJECT)-logo.png" \
-	  "$(ICONS_DIR)/$(_PROJECT)-logo.png"
-
-
 publish: publish-gh-pages
 
 publish-gh-pages:
@@ -555,8 +547,7 @@ publish-gh-pages:
 	git \
 	  push \
 	    "origin-$(_GITHUB_NS)" \
-	    "gh-pages" \
-	    --force
+	    "gh-pages"
 
 uninstall-man:
 
