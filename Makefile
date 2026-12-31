@@ -154,7 +154,7 @@ install-contracts: $(_INSTALL_CONTRACTS_TARGETS)
 clean:
 
 	rm \
-	  -rf \
+	  -vrf \
 	  "$(BUILD_DIR)"
 
 shellcheck:
@@ -262,6 +262,7 @@ html:
 	  "build/index.html"; \
 	rm \
 	  -vf \
+	  "$${PWD}/build/favicon.html" \
 	  "$${PWD}/build/"*".tags.html" \
 	  "$${PWD}/build/dark-mode.html" \
 	  "$${PWD}/build/"*.md \
