@@ -265,8 +265,9 @@ html:
 	  "$${PWD}/build/favicon.html" \
 	  "$${PWD}/build/"*".tags.html" \
 	  "$${PWD}/build/dark-mode.html" \
-	  "$${PWD}/build/"*.md \
-	  "$${PWD}/build/"*.rst;
+	  "$${PWD}/build/"*".tags" \
+	  "$${PWD}/build/"*".md" \
+	  "$${PWD}/build/"*".rst";
 
 build-html-md-pandoc:
 
