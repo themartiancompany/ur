@@ -257,7 +257,7 @@ screenshot and artworks is available for browsing on
   https://ur.data.humaninstrumentalityproject.org)
 and it's correspondent to the
 [`data`](
-  https://github.com/themartiancompany/dogeos-data)
+  https://github.com/themartiancompany/ur-data)
 submodule in the source code repository.
 
 
