@@ -44,4 +44,4 @@ Ur authors
 
 
 Ur is released under the terms of the
-GNU Affero General Public License version 3.
+`GNU Affero General Public License version 3 <COPYING>`_.
